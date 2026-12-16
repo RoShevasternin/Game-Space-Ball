@@ -1,6 +1,6 @@
 # Space Ball — публічний репозиторій сайту
 
-Сайт гри Space Ball на GitHub Pages (гілка `main`, корінь): https://roshevasternin.github.io/Game-Space-Ball/
+Сайт гри Space Ball на GitHub Pages (гілка `main`, корінь): https://lewydo.com/Game-Space-Ball/ (GitHub Pages під доменом студії; roshevasternin.github.io/Game-Space-Ball/ переадресовує сюди)
 Як у Orbit Dash (`Game Orbit Dash SITE` ↔ `Game-Orbit-Dash-PRIVATE`), але поки без збірки: файли правимо тут руками.
 
 - `privacy.html` — політика конфіденційності (посилання в Google Play Console, App Store Connect, AdMob → Privacy & messaging).
