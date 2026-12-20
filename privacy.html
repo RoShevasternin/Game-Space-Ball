@@ -44,26 +44,30 @@ Lewydo and “the game” means the Space Ball app for Android and iPhone.</p>
 
 <div class="box">
 <p><strong>The short version.</strong> The game is free and pays for itself with ads. We have no servers of our own and no player accounts:
-your progress is stored on your device. The game uses services from Google, Apple and TikTok, which are listed below with what each one
+your progress is stored on your device. The game uses services from Google, Unity, Apple and TikTok, which are listed below with what each one
 receives. You decide about personalised ads and tracking in the standard Google and Apple windows when you first start the game, and you
 can change that decision at any time.</p>
 </div>
 
 <h2>What stays on your device</h2>
 <p>Your progress (levels, stars, keys, items, daily rewards, gifts, missions), your settings and your answers to privacy questions are
-saved in the game's own storage on your device. We do not receive them. Uninstalling the game deletes them, unless you saved them to
+saved in the game's own storage on your device. We do not receive them. If device backup is turned on (Android backup under your Google
+account, or iCloud or device backup on iPhone), they may be included in it. Uninstalling the game deletes them, unless you saved them to
 the cloud as described below.</p>
 
 <h2>Advertising — Google AdMob</h2>
-<p>The game shows ads from Google AdMob: a banner, short full-screen ads between levels, an ad when you return to the game after a while,
+<p>The game shows ads from Google AdMob: a banner, short full-screen ads between levels, an ad when you open the game or come back to it,
 and optional rewarded videos that you choose to watch for a reward. Buying <strong>Remove Ads</strong> turns off the banner and the
 full-screen ads; rewarded videos stay available only when you want them.</p>
 <p>To show and measure ads, Google receives information such as your device's advertising identifier (Android Advertising ID; on iPhone the
-IDFA, only if you allow tracking), your IP address, device and app information, and your ad interactions. Whether ads are
+IDFA, only if you allow tracking), your IP address (from which Google derives an approximate location, not your exact position), device and app information, and your ad interactions. Whether ads are
 <strong>personalised</strong> depends on your choices below. Google's use of this data is described in
 <a href="https://policies.google.com/technologies/partner-sites">How Google uses information from sites or apps that use its services</a>
 and the <a href="https://policies.google.com/privacy">Google Privacy Policy</a>.</p>
 
+<p>AdMob can ask other ad networks for an ad. Space Ball uses one such network, Unity Ads, so some of the same ads can come from Unity.
+Unity follows your answer in the consent form, and on iPhone it gets the IDFA only if you allow tracking. See the
+<a href="https://unity.com/legal/game-player-and-app-user-privacy-policy">Unity Privacy Policy</a>.</p>
 <h2>Your choices: consent and tracking</h2>
 <ul>
 <li><strong>Europe (EEA), the UK and Switzerland, and US states with privacy laws:</strong> on the game's loading screen Google's standard
@@ -77,12 +81,14 @@ in your iPhone's <em>Settings → Privacy &amp; Security → Tracking</em>.</li>
 <li>Your choice never changes the game: nothing is locked or given for agreeing or refusing.</li>
 </ul>
 
-<h2>Analytics and crash reports — Google Firebase (Android)</h2>
-<p>The Android game uses Google Analytics for Firebase to understand how the game is played (for example which levels are finished, which
-screens are opened, which ads and purchases happen) and Firebase Crashlytics to receive reports when the game crashes. They receive an
-app-instance identifier, device and app information, and these game events. Analytics follows your consent choice above (Google Consent
-Mode). See <a href="https://firebase.google.com/support/privacy">Privacy and Security in Firebase</a>. The iPhone game does not use
-Firebase.</p>
+<h2>Analytics, crash reports and settings — Google Firebase (Android and iPhone)</h2>
+<p>The game, on Android and on iPhone, uses Google Analytics for Firebase to understand how the game is played (for example which levels are
+finished, which screens are opened, which ads and purchases happen) and Firebase Crashlytics to receive reports when the game crashes. It
+also uses Firebase Remote Config to fetch a few settings, such as how often ads appear and whether a new version is available, without an
+app update. Firebase receives a random Firebase installation ID (app-instance identifier) of this installation of the game, device and app
+information, your IP address (from which Google derives an approximate location, such as country or city, not your exact position), and
+these game events. Analytics follows your consent choice above (Google Consent Mode). On iPhone, Firebase does not read the IDFA. See
+<a href="https://firebase.google.com/support/privacy">Privacy and Security in Firebase</a>.</p>
 
 <h2>Install measurement — TikTok (Android)</h2>
 <p>We sometimes advertise Space Ball on TikTok. To learn which of these ads lead to installs, the Android game includes the TikTok Business
@@ -90,13 +96,25 @@ SDK. It sends TikTok events such as the app's first launch, launches and purchas
 the Advertising ID. See the <a href="https://www.tiktok.com/legal/page/global/privacy-policy/en">TikTok Privacy Policy</a>.</p>
 
 <h2>Leaderboards and cloud save</h2>
+<p>The game has no server of its own: a cloud copy goes from your device straight to Google or Apple, and we never receive it or see it.</p>
 <ul>
 <li><strong>Android — Google Play Games:</strong> if you are signed in to Play Games, the game sends your scores to its leaderboards and can
 keep a copy of your progress in Play Games Saved Games, so you can continue on another phone. Your Play Games profile name is shown on the
-leaderboards. See the <a href="https://policies.google.com/privacy">Google Privacy Policy</a>.</li>
+leaderboards. The saved copy contains your game progress (levels, stars, keys, items, rewards, settings) and nothing else. To remove it,
+see <a href="#delete">Deleting your data</a>. See the <a href="https://policies.google.com/privacy">Google Privacy Policy</a>.</li>
 <li><strong>iPhone — Apple Game Center:</strong> if you are signed in to Game Center, the game sends your scores to Game Center
-leaderboards. See <a href="https://www.apple.com/legal/privacy/">Apple's Privacy Policy</a>.</li>
+leaderboards. Game Center is used only for leaderboards, not for saving progress.</li>
+<li><strong>iPhone — iCloud:</strong> if iCloud is turned on for your Apple Account, the game keeps a small copy of your progress (levels,
+stars, keys, items, rewards, settings) in iCloud Key-Value storage, so you can continue on another iPhone or iPad or after reinstalling. The
+copy is stored by Apple in your own iCloud account. To remove it, see <a href="#delete">Deleting your data</a>. See
+<a href="https://www.apple.com/legal/privacy/">Apple's Privacy Policy</a>.</li>
 </ul>
+
+<h2>Notifications</h2>
+<p>If you allow notifications (Android asks in the game; iPhone asks in Apple's standard window), the game schedules gentle daily reminders,
+for example that a daily reward is ready. These notifications are created on your device by the game itself. We do not send push
+notifications from a server, and nothing about them is sent to us. Notifications are optional: the game works the same without them, and
+you can turn them off at any time in your phone's notification settings for Space Ball.</p>
 
 <h2>Purchases</h2>
 <p>Purchases (Remove Ads, star and key packs, bundles) are handled entirely by Google Play or the Apple App Store. We never see your payment
@@ -110,11 +128,14 @@ Google Play's in-app update window. These windows are run by Google and Apple.</
 <div class="scroll">
 <table>
 <tr><th>Service</th><th>Platform</th><th>Purpose</th><th>Data</th></tr>
-<tr><td>Google AdMob + User Messaging Platform</td><td>Android, iPhone</td><td>Ads, consent</td><td>Advertising ID / IDFA (if allowed), IP address, device and app info, ad interactions</td></tr>
-<tr><td>Google Firebase Analytics, Crashlytics</td><td>Android</td><td>Game statistics, crash reports</td><td>App-instance ID, device and app info, game events, crash data</td></tr>
+<tr><td>Google AdMob + User Messaging Platform</td><td>Android, iPhone</td><td>Ads, consent</td><td>Advertising ID / IDFA (if allowed), IP address (approximate location), device and app info, ad interactions</td></tr>
+<tr><td>Unity Ads (through AdMob mediation)</td><td>Android, iPhone</td><td>Ads</td><td>Advertising ID / IDFA (if allowed), IP address (approximate location), device and app info, ad interactions</td></tr>
+<tr><td>Google Firebase Analytics, Crashlytics, Remote Config</td><td>Android, iPhone</td><td>Game statistics, crash reports, game settings</td><td>Firebase installation ID, device and app info, game events, crash data, IP address (approximate location)</td></tr>
 <tr><td>TikTok Business SDK</td><td>Android</td><td>Measuring installs from TikTok ads</td><td>Launch, install and purchase events, device info, Advertising ID</td></tr>
 <tr><td>Google Play Games</td><td>Android</td><td>Leaderboards, cloud save</td><td>Play Games profile, scores, saved progress</td></tr>
 <tr><td>Apple Game Center</td><td>iPhone</td><td>Leaderboards</td><td>Game Center profile, scores</td></tr>
+<tr><td>Apple iCloud (Key-Value storage)</td><td>iPhone</td><td>Cloud save</td><td>Copy of your game progress in your iCloud account</td></tr>
+<tr><td>Local notifications (on your device)</td><td>Android, iPhone</td><td>Daily reminders</td><td>None leaves your device</td></tr>
 <tr><td>Google Play Billing / App Store</td><td>Android, iPhone</td><td>Purchases</td><td>Purchase confirmation (no payment details reach us)</td></tr>
 </table>
 </div>
@@ -124,8 +145,25 @@ Google Play's in-app update window. These windows are run by Google and Apple.</
 children. If you believe a child has provided personal information through the game, contact us and we will help remove it.</p>
 
 <h2>How long data is kept</h2>
-<p>Data on your device is kept until you uninstall the game. Data received by Google, Apple and TikTok is kept according to their policies
-and the retention settings of their services. We do not hold a separate copy.</p>
+<p>Data on your device is kept until you uninstall the game. Data received by Google, Unity, Apple and TikTok is kept according to their policies
+and the retention settings of their services. We do not hold a separate copy. A cloud copy of your progress stays in your Google Play Games
+or iCloud account until you delete it (see <a href="#delete">Deleting your data</a>).</p>
+
+<h2 id="delete">Deleting your data</h2>
+<ul>
+<li><strong>Game progress on your device:</strong> uninstall the game (on Android you can also clear its data in <em>Settings → Apps → Space Ball → Storage</em>).</li>
+<li><strong>Cloud save:</strong> on Android, open the Google Play Games app → your profile → Settings → “Delete Play Games account &amp; data” →
+delete the data of Space Ball only (or of all games). On iPhone, open <em>Settings → [your name] → iCloud → Manage Account Storage</em> (or
+“Storage”) → Space Ball → Delete Data (if Space Ball is listed). The copy is deleted by Google or Apple; we do not keep one.</li>
+<li><strong>Leaderboard scores:</strong> they belong to your Play Games or Game Center profile; manage them in those services.</li>
+<li><strong>Notifications:</strong> turn them off in your phone's settings for Space Ball.</li>
+<li><strong>Advertising ID:</strong> reset or delete it in your Android settings; on iPhone, turn off tracking for Space Ball in
+<em>Settings → Privacy &amp; Security → Tracking</em>.</li>
+<li><strong>Anything else:</strong> write to <a href="mailto:support@lewydo.com">support@lewydo.com</a> with “Space Ball — delete my data”
+in the subject. Tell us your platform (Android or iPhone) and roughly when you installed the game; within 30 days we will delete what we
+can link to you (for example analytics and crash data), confirm by e-mail, or help with a request to Google or Apple. Anonymous counts that
+cannot be linked to you are not affected.</li>
+</ul>
 
 <h2>Your rights</h2>
 <p>Depending on where you live (for example under the GDPR in Europe or privacy laws of US states), you may have the right to access,
