@@ -2,32 +2,133 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Space Ball</title>
-<meta name="description" content="Space Ball — a free arcade platformer by Lewydo for Android and iPhone: guide the ball up across planets, collect stars and reach the warp gate.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Space Ball — bounce across alien planets</title>
+<meta name="description" content="Space Ball is a free arcade platformer by Lewydo. Bounce a glowing ball up through 60 levels on four alien planets, grab the stars and reach the warp gate.">
+<meta name="theme-color" content="#0B0F2E">
+<meta name="color-scheme" content="dark">
+<link rel="canonical" href="https://lewydo.com/Game-Space-Ball/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Space Ball">
+<meta property="og:title" content="Space Ball — bounce across alien planets">
+<meta property="og:description" content="60 levels on four planets: swipe, jump, dodge lasers, slip past black holes. Free to play.">
+<meta property="og:url" content="https://lewydo.com/Game-Space-Ball/">
+<meta property="og:image" content="https://lewydo.com/Game-Space-Ball/og.jpg">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
-<style>
-:root{color-scheme:dark}
-body{margin:0;min-height:100vh;display:grid;place-items:center;background:radial-gradient(circle at 50% 30%,#1B2358,#0B0F2E 70%);color:#F3F1FF;
-  font:17px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;text-align:center;padding:24px}
-img{width:132px;height:132px;border-radius:30px;box-shadow:0 18px 50px -12px #000c}
-h1{font-size:40px;margin:18px 0 4px}
-p{color:#B4BBE4;max-width:36ch;margin:0 auto 18px}
-a{color:#8FA8FF}
-nav{display:flex;gap:18px;justify-content:center;flex-wrap:wrap}
-</style>
+<link rel="preload" href="assets/font/fredoka.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/site.css">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"VideoGame","name":"Space Ball","url":"https://lewydo.com/Game-Space-Ball/","image":"https://lewydo.com/Game-Space-Ball/og.jpg","description":"Arcade platformer: bounce a glowing ball up through 60 levels on four alien planets.","genre":["Arcade","Platformer"],"gamePlatform":["Android"],"operatingSystem":"Android","applicationCategory":"GameApplication","playMode":"SinglePlayer","author":{"@type":"Organization","name":"Lewydo","url":"https://lewydo.com/"},"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}
+</script>
 </head>
 <body>
-<main>
-<img src="icon-512.png" alt="Space Ball icon">
-<h1>Space Ball</h1>
-<p>Guide the ball up across planets, collect stars and reach the warp gate. A free game by Lewydo.</p>
-<nav>
-<a href="https://play.google.com/store/apps/details?id=com.rostislav.spaceball">Google Play</a>
-<a href="privacy.html">Privacy Policy</a>
-<a href="https://lewydo.com/">Lewydo</a>
-</nav>
+<a class="skip" href="#planets">Skip to content</a>
+
+<header class="nav">
+  <a class="home" href="#top" aria-label="Space Ball, to the top"><img src="assets/logo-s.webp" width="320" height="144" alt="Space Ball"></a>
+  <nav aria-label="Sections"><a href="#planets">Planets</a><a href="#controls">Controls</a><a href="#balls">Balls</a><a href="#trailer">Trailer</a><a href="#help">Help</a></nav>
+  <a class="btn small" href="https://play.google.com/store/apps/details?id=com.rostislav.spaceball">Play free</a>
+</header>
+
+<main id="top">
+<section class="hero" data-planet="0">
+  <div class="sky s0"></div><div class="sky s1"></div><div class="sky s2"></div><div class="sky s3"></div>
+  <img class="globe g0" src="assets/world/lumina-planet.webp" alt=""><img class="globe g1" src="assets/world/verdis-planet.webp" alt="" loading="lazy"><img class="globe g2" src="assets/world/asteria-planet.webp" alt="" loading="lazy"><img class="globe g3" src="assets/world/nebulon-planet.webp" alt="" loading="lazy">
+  <canvas id="game" aria-hidden="true"></canvas>
+  <div class="intro">
+    <h1><img src="assets/logo.webp" width="1101" height="497" alt="Space Ball"></h1>
+    <p class="lead">Bounce a glowing ball up through four alien planets, grab the stars and reach the warp gate.</p>
+    <div class="stores"></div>
+    <p class="hint" id="hint">Try it here: <span class="click">click</span><span class="tap">tap</span> anywhere and the ball jumps there. <b id="score">0 of 3 stars</b></p>
+  </div>
+</section>
+
+<section class="head" id="planets">
+  <h2>60 levels on four planets</h2>
+  <p>Fifteen levels each. Every planet has its own platforms and its own ways to knock you down, and your stars open the next one.</p>
+</section>
+
+<section class="world w0">
+  <div class="text"><h3>Lumina</h3><p class="what">Moving platforms</p><p>Crystal peaks under a violet sky. Platforms slide while you aim, and spikes wait where you would like to land.</p></div>
+  <div class="phone"><video data-src="assets/video/lumina.mp4" poster="assets/video/lumina.webp" width="500" height="870" muted loop playsinline preload="none" aria-label="Gameplay on Lumina, level 9"></video></div>
+</section>
+<section class="world w1 flip">
+  <div class="text"><h3>Verdis</h3><p class="what">Trampolines and slime</p><p>Trampolines throw you high, but you can’t stand on them. Slime slides you toward the edge, and the spikes here start to move.</p></div>
+  <div class="phone"><video data-src="assets/video/verdis.mp4" poster="assets/video/verdis.webp" width="500" height="870" muted loop playsinline preload="none" aria-label="Gameplay on Verdis, level 8"></video></div>
+</section>
+<section class="world w2">
+  <div class="text"><h3>Asteria</h3><p class="what">Lasers and asteroids</p><p>Ledges crumble under the ball, laser gates blink on and off, and a red sign at the top warns you just before an asteroid falls.</p></div>
+  <div class="phone"><video data-src="assets/video/asteria.mp4" poster="assets/video/asteria.webp" width="500" height="870" muted loop playsinline preload="none" aria-label="Gameplay on Asteria, level 7"></video></div>
+</section>
+<section class="world w3 flip">
+  <div class="text"><h3>Nebulon</h3><p class="what">Low gravity and portals</p><p>Every jump hangs longer here. Portals carry you across the level, and black holes bend your path toward them.</p></div>
+  <div class="phone"><video data-src="assets/video/nebulon.mp4" poster="assets/video/nebulon.webp" width="500" height="870" muted loop playsinline preload="none" aria-label="Gameplay on Nebulon, level 12"></video></div>
+</section>
+
+<section class="controls" id="controls">
+  <h2>One finger is enough</h2>
+  <div class="moves">
+    <figure><svg viewBox="0 0 300 200" role="img" aria-label="A short swipe makes a small hop"><path class="arc" d="M60 160Q110 70 160 160"/><rect class="pl" x="22" y="172" width="76" height="9" rx="4"/><rect class="pl" x="126" y="172" width="76" height="9" rx="4"/><path class="swipe" d="M228 168l20-20"/><circle class="finger" cx="228" cy="168" r="9"/><image class="b b1" href="assets/ball/nebula.webp" width="30" height="30" x="-15" y="-15"/></svg><figcaption><b>Short swipe</b> A small hop to the next platform.</figcaption></figure>
+    <figure><svg viewBox="0 0 300 200" role="img" aria-label="A long swipe makes a big jump"><path class="arc" d="M60 160Q135 -80 190 92"/><rect class="pl" x="22" y="172" width="76" height="9" rx="4"/><rect class="pl" x="152" y="104" width="76" height="9" rx="4"/><path class="swipe" d="M222 190l48-62"/><circle class="finger" cx="222" cy="190" r="9"/><image class="b b2" href="assets/ball/nebula.webp" width="30" height="30" x="-15" y="-15"/></svg><figcaption><b>Long swipe</b> A big jump, right over a laser gate.</figcaption></figure>
+    <figure><svg viewBox="0 0 300 200" role="img" aria-label="A second swipe in the air makes a double jump"><path class="arc" d="M50 160Q90 50 130 88Q185 -50 236 48"/><rect class="pl" x="14" y="172" width="76" height="9" rx="4"/><rect class="pl" x="198" y="60" width="76" height="9" rx="4"/><circle class="ring" cx="130" cy="88" r="20"/><path class="swipe" d="M160 176l28-40"/><circle class="finger" cx="160" cy="176" r="9"/><image class="b b3" href="assets/ball/nebula.webp" width="30" height="30" x="-15" y="-15"/></svg><figcaption><b>Swipe again in mid-air</b> A double jump when the gap is too wide.</figcaption></figure>
+  </div>
+  <p class="note">The angle of the swipe is the direction, its length is the power. Prefer buttons? Switch to four jump buttons in the settings at any time.</p>
+</section>
+
+<section class="balls" id="balls">
+  <div class="stage"><div class="halo"></div><img id="big" src="assets/ball/nebula.webp" width="420" height="420" alt=""></div>
+  <div class="pick">
+    <h2>Choose your ball</h2>
+    <p>Twelve balls, six trails and seven colour themes. You unlock them with the stars you collect. Pick one here and it jumps in the game at the top of the page.</p>
+    <p class="name" aria-live="polite"><b id="bname">Nebula</b> <span id="bprice">30 stars</span></p>
+    <div class="grid" id="grid" role="group" aria-label="Balls"></div>
+  </div>
+</section>
+
+<section class="days">
+  <h2>Something new every day</h2>
+  <p>Levels are short, so a minute in a queue is enough for one. Come back tomorrow and there is a fresh level, a gift and three new missions.</p>
+  <div class="strip" tabindex="0" role="region" aria-label="Game screens">
+    <figure><img src="assets/shot/levels.webp" width="540" height="1173" loading="lazy" alt="Level map of planet Asteria"><figcaption><b>The road up</b> A map of 15 levels on every planet.</figcaption></figure>
+    <figure><img src="assets/shot/perfect.webp" width="540" height="1173" loading="lazy" alt="Perfect result with three stars"><figcaption><b>Three stars</b> Take them all for a perfect run.</figcaption></figure>
+    <figure><img src="assets/shot/daily.webp" width="540" height="1173" loading="lazy" alt="Daily calendar with missions"><figcaption><b>Daily</b> A calendar of rewards, missions and a daily level.</figcaption></figure>
+    <figure><img src="assets/shot/gift.webp" width="540" height="1173" loading="lazy" alt="Opened gold gift with 25 stars"><figcaption><b>Gifts</b> Free boxes with stars, keys, balls and trails.</figcaption></figure>
+    <figure><img src="assets/shot/shop.webp" width="540" height="1173" loading="lazy" alt="Shop with balls"><figcaption><b>Shop</b> Balls, trails and themes for your stars.</figcaption></figure>
+  </div>
+</section>
+
+<section class="trailer" id="trailer">
+  <h2>Watch the trailer</h2>
+  <video controls preload="none" playsinline poster="assets/video/trailer.webp" width="1280" height="720" src="assets/video/trailer.mp4" aria-label="Space Ball trailer, 30 seconds"></video>
+</section>
+
+<section class="help" id="help">
+  <h2>Questions and help</h2>
+  <div class="qa">
+    <details open><summary>Is the game free?</summary><p>Yes, all 60 levels. The game shows ads and has optional purchases: star and key packs, and Remove Ads, which turns off the banner and the full-screen ads.</p></details>
+    <details><summary>Can I play offline?</summary><p>Yes. Levels work without the internet. Ads, leaderboards, purchases and the cloud copy need a connection.</p></details>
+    <details><summary>I have a new phone. How do I get my progress back?</summary><p>On Android, sign in to the same Google Play Games profile. On iPhone, use the same Apple Account with iCloud turned on. The game finds the cloud copy by itself.</p></details>
+    <details><summary>My purchase is missing</summary><p>Open Settings in the game and tap Restore purchases, with the same store account you paid with. Still missing? Write to us.</p></details>
+    <details><summary>How do I delete my data?</summary><p>The steps for Android and iPhone are in the <a href="privacy.html#delete">privacy policy</a>.</p></details>
+  </div>
+  <p class="mail">Something else? Write to <a href="mailto:support@lewydo.com?subject=Space%20Ball">support@lewydo.com</a>. Tell us your phone model and what happened.</p>
+</section>
+
+<section class="end">
+  <img src="assets/ball/nebula.webp" id="endball" width="420" height="420" alt="" loading="lazy">
+  <h2>Play Space Ball</h2>
+  <div class="stores"></div>
+</section>
 </main>
+
+<footer>
+  <p>Space Ball is made by <a href="https://lewydo.com/">Lewydo</a>. More games: <a href="https://orbitdash.lewydo.com/">Orbit Dash</a>, <a href="https://cubepix.lewydo.com/">CubePix</a>.</p>
+  <p><a href="privacy.html">Privacy policy</a> <a href="mailto:support@lewydo.com">Support</a></p>
+  <p class="c">© 2026 Lewydo</p>
+</footer>
+<script src="assets/site.js"></script>
 </body>
 </html>

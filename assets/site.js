@@ -1,0 +1,83 @@
+{
+// The App Store button appears as soon as the address is here (after the iPhone release).
+const APP_STORE = '', PLAY = 'https://play.google.com/store/apps/details?id=com.rostislav.spaceball';
+const $ = (q) => document.querySelector(q), all = (q) => [...document.querySelectorAll(q)];
+const still = matchMedia('(prefers-reduced-motion: reduce)');
+for (const s of all('.stores')) s.innerHTML = `<a class="btn" href="${PLAY}"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M6 3.2v17.6c0 .9 1 1.5 1.8 1L22 13a1.200 1.200 0 0 0 0-2L7.800 2.200C7 1.700 6 2.300 6 3.200z"/></svg>Get it on Google Play</a>` +
+  (APP_STORE ? `<a class="btn" href="${APP_STORE}">Download on the App Store</a>` : '<span class="soon">iPhone version is coming soon</span>');
+const nav = $('.nav'), onScroll = () => nav.classList.toggle('on', scrollY > innerHeight * .55);
+addEventListener('scroll', onScroll, { passive: true }); onScroll();
+
+// ── gameplay clips: load and play only while they are on screen ──
+const clips = new IntersectionObserver((es) => { for (const { target: v, isIntersecting: on } of es) {
+  if (on && !v.src) v.src = v.dataset.src;
+  if (still.matches) v.controls = true; else if (on) v.play().catch(() => { v.controls = true; }); else v.pause(); } }, { rootMargin: '120px' });
+all('.phone video').forEach((v) => clips.observe(v));
+
+// ── the mini game in the first screen ──
+const hero = $('.hero'), cv = $('#game'), c = cv.getContext('2d'), score = $('#score');
+const pic = (src) => { const i = new Image(); i.src = 'assets/' + src; return i; };
+const PLAT = ['lumina', 'verdis', 'asteria', 'nebulon'].map((n) => pic(`fx/plat-${n}.webp`)), STAR = pic('fx/star.webp'), GATE = pic('fx/gate.webp'), SWIRL = pic('fx/gate-portal.webp');
+const GLOW = { classic: '#9FC5FF', nebula: '#C86BFF', verdant: '#7CFF6B', magma: '#FF5C4E', crystal: '#6FE3FF', gold: '#FFB300', prism: '#FFFFFF', marble: '#2EE6C8', comet: '#8FE8FF', plasma: '#FF4FD8', saturn: '#FFC98A', void: '#FF7A3D' };
+let skin = pic('ball/nebula.webp'), trail = '#FF5CC8', W = 0, H = 0, R = 24, G = 1500, plats = [], stars = [], gate = { x: 0, y: 0, r: 60 };
+let planet = 0, got = 0, b, tail = [], rings = [], sparks = [], mode = 'play', clock = 0, idle = 0, rest = 0, last = 0, raf = 0, seen = true;
+const GRAV = [1, 1, 1, .715];                                             // Nebulon: 7.0 against 9.8, as in the game
+
+// speed for a jump from (x,y) that lands on (tx,ty), its top is `lift` above the higher of the two
+const jump = (x, y, tx, ty, lift) => { const g = G * GRAV[planet], top = Math.min(y, ty) - lift, up = Math.sqrt(2 * g * (y - top)), t = up / g + Math.sqrt(2 * Math.max(1, ty - top) / g); return { vx: (tx - x) / t, vy: -up, t }; };
+const say = () => { score.textContent = `${got} of 3 stars`; };
+function build() {
+  const d = Math.min(2, devicePixelRatio || 1), r = hero.getBoundingClientRect(); W = r.width; H = r.height; cv.width = W * d; cv.height = H * d; c.setTransform(d, 0, 0, d, 0, 0);
+  const wide = innerWidth > 860, x0 = wide ? W * .5 : 0, w = W - x0, y0 = wide ? H * .1 : $('.intro').getBoundingClientRect().bottom - r.top + 20, h = H - y0 - (wide ? H * .1 : 30);
+  R = Math.max(19, Math.min(34, w * .05)); G = h * 2.6; const pw = Math.min(210, w * .31);
+  plats = [[.2, .93], [.66, .76], [.28, .56], [.7, .37]].map(([x, y]) => ({ x: x0 + w * x, y: y0 + h * y, w: pw }));
+  if (wide) { plats[0].x = x0 + w * .16; plats[2].x = x0 + w * .2; }
+  gate = { x: x0 + w * .3, y: y0 + h * .16, r: Math.max(38, Math.min(64, w * .105)) }; reset(); }
+function reset() { const p = plats[0]; b = { x: p.x, y: p.y - R, vx: 0, vy: 0, on: 0, air: 0, rot: 0 }; tail = []; got = 0; mode = 'play'; rest = 0; say();
+  stars = [0, 1, 2].map((i) => { const a = plats[i], z = plats[i + 1], j = jump(a.x, a.y - R, z.x, z.y - R, lift()); const t = j.t * .52; return { x: a.x + j.vx * t, y: a.y - R + j.vy * t + G * GRAV[planet] * t * t / 2, on: true }; }); }
+const lift = () => Math.max(40, H * .06);
+function leap(j) { b.vx = j.vx; b.vy = j.vy; b.on = -1; b.air++; rings.push({ x: b.x, y: b.y + R * .8, t: 0 }); }
+function auto() { const i = b.on; if (i < 0) return; if (i < 3) leap(jump(b.x, b.y, plats[i + 1].x, plats[i + 1].y - R, lift())); else leap(jump(b.x, b.y, gate.x, gate.y, lift() * .5)); }
+function burst(x, y, col, n) { for (let i = 0; i < n; i++) { const a = Math.random() * 6.283, v = 60 + Math.random() * 240; sparks.push({ x, y, vx: Math.cos(a) * v, vy: Math.sin(a) * v, t: 0, col }); } }
+function step(dt) {
+  clock += dt; idle += dt; const g = G * GRAV[planet];
+  for (const a of [rings, sparks]) { for (const s of a) { s.t += dt; if (s.vx != null) { s.x += s.vx * dt; s.y += s.vy * dt; s.vy += 420 * dt; } } while (a.length && a[0].t > .6) a.shift(); }
+  if (mode === 'warp') { b.w += dt * 1.6; const k = Math.min(1, b.w); b.x += (gate.x - b.x) * Math.min(1, dt * 9); b.y += (gate.y - b.y) * Math.min(1, dt * 9); b.rot += dt * 16; tail = [];
+    if (k >= 1) { planet = (planet + 1) % 4; hero.dataset.planet = planet; reset(); } return; }
+  if (b.on >= 0) { rest += dt; tail.shift(); if (idle > 5 && rest > .4 && !still.matches) auto(); return; }
+  rest = 0; const py = b.y; b.vy += g * dt; b.x += b.vx * dt; b.y += b.vy * dt; b.rot += b.vx * dt / R * .5;
+  if (b.x < R) { b.x = R; b.vx = Math.abs(b.vx) * .7; } if (b.x > W - R) { b.x = W - R; b.vx = -Math.abs(b.vx) * .7; }
+  tail.push({ x: b.x, y: b.y }); if (tail.length > 26) tail.shift();
+  for (const s of stars) if (s.on && Math.hypot(s.x - b.x, s.y - b.y) < R * 2.1) { s.on = false; got++; say(); burst(s.x, s.y, '#FFCD46', 12); }
+  if (Math.hypot(gate.x - b.x, gate.y - b.y) < gate.r * .8) { mode = 'warp'; b.w = 0; burst(gate.x, gate.y, '#9FE8FF', 26); return; }
+  if (b.vy > 0) plats.forEach((p, i) => { if (b.on < 0 && py + R <= p.y + 3 && b.y + R >= p.y && Math.abs(b.x - p.x) < p.w / 2 + R * .3) { b.y = p.y - R; b.vx = b.vy = 0; b.on = i; b.air = 0; rings.push({ x: b.x, y: p.y, t: 0 }); burst(b.x, p.y, trail, 7); } });
+  if (b.y > H + R * 3) { const p = plats[0]; Object.assign(b, { x: p.x, y: p.y - R, vx: 0, vy: 0, on: 0, air: 0 }); tail = []; } }
+function draw() {
+  c.clearRect(0, 0, W, H);
+  const put = (im, x, y, w, h = w) => { if (im.complete && im.naturalWidth) c.drawImage(im, x - w / 2, y - h / 2, w, h); };
+  c.save(); c.translate(gate.x, gate.y); c.rotate(clock * 1.2); put(SWIRL, 0, 0, gate.r * 1.7); c.restore(); put(GATE, gate.x, gate.y, gate.r * 2.2);
+  for (const p of plats) { const im = PLAT[planet], h = im.naturalWidth ? p.w * im.naturalHeight / im.naturalWidth : 0; if (h) c.drawImage(im, p.x - p.w / 2, p.y - h * .12, p.w, h); }
+  stars.forEach((s, i) => { if (s.on) put(STAR, s.x, s.y + Math.sin(clock * 2 + i) * 4, R * 1.7); });
+  c.lineCap = c.lineJoin = 'round'; c.globalCompositeOperation = 'lighter';
+  for (const [w, a] of [[1.5, .16], [.95, .4], [.4, .9]]) for (let i = 1; i < tail.length; i++) { const k = i / tail.length; c.strokeStyle = w < .5 ? '#FFE3F7' : trail; c.globalAlpha = a * k; c.lineWidth = R * w * (0.35 + k * .75); c.beginPath(); c.moveTo(tail[i - 1].x, tail[i - 1].y); c.lineTo(tail[i].x, tail[i].y); c.stroke(); }
+  for (const r of rings) { const k = r.t / .6; c.globalAlpha = 1 - k; c.strokeStyle = '#fff'; c.lineWidth = 3 * (1 - k) + .5; c.beginPath(); c.ellipse(r.x, r.y, R * (.8 + k * 2), R * (.22 + k * .5), 0, 0, 6.283); c.stroke(); }
+  for (const s of sparks) { c.globalAlpha = 1 - s.t / .6; c.fillStyle = s.col; c.beginPath(); c.arc(s.x, s.y, 3.2 * (1 - s.t / .8), 0, 6.283); c.fill(); }
+  c.globalCompositeOperation = 'source-over'; c.globalAlpha = 1;
+  const k = mode === 'warp' ? Math.max(0, 1 - b.w) : 1; c.save(); c.translate(b.x, b.y); c.rotate(b.rot); put(skin, 0, 0, R * 2.16 * k); c.restore(); }
+function frame(t) { const dt = Math.min(.034, (t - last) / 1000 || 0); last = t; step(dt); draw(); raf = seen && !document.hidden ? requestAnimationFrame(frame) : 0; }
+const wake = () => { if (!raf && seen && !document.hidden) { last = performance.now(); raf = requestAnimationFrame(frame); } };
+hero.addEventListener('click', (e) => { if (e.target.closest('a') || mode !== 'play') return; const r = hero.getBoundingClientRect(), x = e.clientX - r.left, y = e.clientY - r.top; idle = 0;
+  if (b.on < 0 && b.air > 1) return;                                      // one jump from a platform and one more in the air
+  const top = Math.min(y, b.y - H * .07), up = Math.sqrt(2 * G * GRAV[planet] * (b.y - top)); leap({ vx: (x - b.x) / (up / (G * GRAV[planet])), vy: -up }); });
+new IntersectionObserver(([e]) => { seen = e.isIntersecting; wake(); }).observe(hero);
+document.addEventListener('visibilitychange', wake);
+let bw = 0, bh = 0; const fit = () => { const r = hero.getBoundingClientRect(); if (Math.abs(r.width - bw) > 1 || Math.abs(r.height - bh) > 1) { bw = r.width; bh = r.height; build(); draw(); } };
+new ResizeObserver(fit).observe(hero); fit(); idle = 3.6; document.fonts?.ready.then(() => { build(); wake(); }); $('.intro img').addEventListener('load', build);
+
+// ── balls ──
+const BALLS = [['classic', 'Classic', 0], ['nebula', 'Nebula', 30], ['verdant', 'Verdant', 50], ['magma', 'Magma', 80], ['crystal', 'Crystal', 120], ['gold', 'Gold', 160], ['prism', 'Prism', 220], ['marble', 'Cat’s eye', 140], ['comet', 'Ice comet', 170], ['plasma', 'Plasma core', 200], ['saturn', 'Saturn', 240], ['void', 'Void', 300]];
+const grid = $('#grid'); grid.innerHTML = BALLS.map(([id, n]) => `<button type="button" data-b="${id}" aria-pressed="${id === 'nebula'}" aria-label="${n}"><img src="assets/ball/${id}.webp" width="420" height="420" alt="" loading="lazy"></button>`).join('');
+grid.addEventListener('click', (e) => { const k = e.target.closest('button'); if (!k) return; const [id, n, p] = BALLS.find((x) => x[0] === k.dataset.b);
+  all('#grid button').forEach((x) => x.setAttribute('aria-pressed', x === k)); $('#big').src = $('#endball').src = `assets/ball/${id}.webp`; $('#bname').textContent = n; $('#bprice').textContent = p ? `${p} stars` : 'yours from the start';
+  $('.balls').style.setProperty('--glow', GLOW[id]); skin = pic(`ball/${id}.webp`); trail = id === 'nebula' ? '#FF5CC8' : GLOW[id]; });
+}
