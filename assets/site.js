@@ -1,10 +1,19 @@
 {
-// The App Store button appears as soon as the address is here (after the iPhone release).
-const APP_STORE = '', PLAY = 'https://play.google.com/store/apps/details?id=com.rostislav.spaceball';
+// Store buttons: studio rule docs/ux/store-badges.md (official marks, equal pair, the visitor's own store first, tagged links).
+// true on the day the iPhone version is live in the App Store; until then only Google Play is shown.
+const IPHONE = document.documentElement.hasAttribute('data-iphone');
+const mark = new URLSearchParams(location.search), tag = (k, d) => (mark.get(k) || d).replace(/[^\w.-]/g, '').slice(0, 40) || d;
+const from = mark.get('utm_source') ? ['utm_source', 'utm_medium', 'utm_campaign'].filter((k) => mark.get(k)).map((k) => `${k}=${tag(k, 'site')}`).join('&') : 'utm_source=site&utm_medium=game_site';
+const PLAY = `https://play.google.com/store/apps/details?id=com.rostislav.spaceball&referrer=${encodeURIComponent(from)}`;
+const APPLE = `https://apps.apple.com/app/apple-store/id6848209613?pt=129589688&ct=${tag('utm_campaign', tag('utm_source', 'game_site'))}&mt=8`;
+const ios = /iPhone|iPad|iPod/.test(navigator.userAgent) || (/Macintosh/.test(navigator.userAgent) && navigator.maxTouchPoints > 1);
 const $ = (q) => document.querySelector(q), all = (q) => [...document.querySelectorAll(q)];
 const still = matchMedia('(prefers-reduced-motion: reduce)');
-for (const s of all('.stores')) s.innerHTML = `<a class="btn" href="${PLAY}"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M6 3.2v17.6c0 .9 1 1.5 1.8 1L22 13a1.200 1.200 0 0 0 0-2L7.800 2.200C7 1.700 6 2.300 6 3.200z"/></svg>Get it on Google Play</a>` +
-  (APP_STORE ? `<a class="btn" href="${APP_STORE}">Download on the App Store</a>` : '<span class="soon">iPhone version is coming soon</span>');
+const shop = (href, top, name, svg) => `<a class="btn store" href="${href}" target="_blank" rel="noopener">${svg}<span><small>${top}</small> <b>${name}</b></span></a>`;
+const pair = [shop(PLAY, 'GET IT ON', 'Google Play', `<svg viewBox="0 0 28 30" aria-hidden="true"><path fill="#00d7fe" d="M1.2.6C.9.9.7 1.4.7 2v26c0 .6.2 1.1.5 1.4l.1.1L15.9 15v-.3L1.3.5z"/><path fill="#ffce00" d="M20.8 19.9 15.9 15v-.3l4.9-4.9.1.1 5.8 3.3c1.7.9 1.7 2.5 0 3.4l-5.8 3.3z"/><path fill="#ff3a44" d="M20.9 19.8 15.9 14.8 1.2 29.5c.5.6 1.4.6 2.4.1l17.3-9.8"/><path fill="#00f076" d="M20.9 9.9 3.6.1C2.6-.5 1.7-.4 1.2.2l14.7 14.6z"/></svg>`)];
+if (IPHONE) pair[ios ? 'unshift' : 'push'](shop(APPLE, 'Download on the', 'App Store', `<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#fff" d="M12.152 6.896c-.948 0-2.415-1.078-3.96-1.04-2.04.027-3.91 1.183-4.961 3.014-2.117 3.675-.546 9.103 1.519 12.09 1.013 1.454 2.208 3.09 3.792 3.039 1.52-.065 2.09-.987 3.935-.987 1.831 0 2.35.987 3.96.948 1.637-.026 2.676-1.48 3.676-2.948 1.156-1.688 1.636-3.325 1.662-3.415-.039-.013-3.182-1.221-3.22-4.857-.026-3.04 2.48-4.494 2.597-4.559-1.429-2.09-3.623-2.324-4.39-2.376-2-.156-3.675 1.09-4.61 1.09zM15.53 3.83c.843-1.012 1.4-2.427 1.245-3.83-1.207.052-2.662.805-3.532 1.818-.78.896-1.454 2.338-1.273 3.714 1.338.104 2.715-.688 3.559-1.701"/></svg>`));
+for (const s of all('.stores')) s.innerHTML = pair.join('');
+$('.nav .btn').href = IPHONE && ios ? APPLE : PLAY;
 const nav = $('.nav'), onScroll = () => nav.classList.toggle('on', scrollY > innerHeight * .55);
 addEventListener('scroll', onScroll, { passive: true }); onScroll();
 
