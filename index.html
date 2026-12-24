@@ -30,8 +30,11 @@
 <header class="nav">
   <a class="home" href="#top" aria-label="Space Ball, to the top"><img src="assets/logo-s.webp" width="320" height="144" alt="Space Ball"></a>
   <nav aria-label="Sections"><a href="#planets">Planets</a><a href="#controls">Controls</a><a href="#balls">Balls</a><a href="#trailer">Trailer</a><a href="#help">Help</a></nav>
+  <a class="heart" href="#support"><svg viewBox="0 0 24 22" aria-hidden="true"><path d="M12 21S1 14.2 1 7.1A5.9 5.9 0 0 1 12 4a5.9 5.9 0 0 1 11 3.1C23 14.2 12 21 12 21z"/></svg>Support</a>
   <a class="btn small" href="https://play.google.com/store/apps/details?id=com.rostislav.spaceball">Play free</a>
 </header>
+
+<div class="rail" aria-hidden="true"><i class="r0"></i><i class="r1"></i><i class="r2"></i><i class="r3"></i><img id="climber" src="assets/ball/nebula.webp" width="420" height="420" alt=""></div>
 
 <main id="top">
 <section class="hero" data-planet="0">
@@ -39,6 +42,7 @@
   <img class="globe g0" src="assets/world/lumina-planet.webp" alt=""><img class="globe g1" src="assets/world/verdis-planet.webp" alt="" loading="lazy"><img class="globe g2" src="assets/world/asteria-planet.webp" alt="" loading="lazy"><img class="globe g3" src="assets/world/nebulon-planet.webp" alt="" loading="lazy">
   <canvas id="game" aria-hidden="true"></canvas>
   <div class="intro">
+    <a class="news" href="#planets"><img src="assets/fx/star.webp" width="160" height="160" alt="">The Big Bounce Update is here</a>
     <h1><img src="assets/logo.webp" width="1101" height="497" alt="Space Ball"></h1>
     <p class="lead">Bounce a glowing ball up through four alien planets, grab the stars and reach the warp gate.</p>
     <div class="stores"></div>
@@ -49,37 +53,38 @@
 <section class="head" id="planets">
   <h2>60 levels on four planets</h2>
   <p>Fifteen levels each. Every planet has its own platforms and its own ways to knock you down, and your stars open the next one.</p>
+  <div class="orbits"><a href="#lumina" class="o0"><span><img src="assets/world/lumina-orb.webp" width="520" height="520" alt="" loading="lazy"></span><b>Lumina</b></a><a href="#verdis" class="o1"><span><img src="assets/world/verdis-orb.webp" width="520" height="520" alt="" loading="lazy"></span><b>Verdis</b></a><a href="#asteria" class="o2"><span><img src="assets/world/asteria-orb.webp" width="520" height="520" alt="" loading="lazy"></span><b>Asteria</b></a><a href="#nebulon" class="o3"><span><img src="assets/world/nebulon-orb.webp" width="520" height="520" alt="" loading="lazy"></span><b>Nebulon</b></a></div>
 </section>
 
-<section class="world w0">
-  <div class="text"><h3>Lumina</h3><p class="what">Moving platforms</p><p>Crystal peaks under a violet sky. Platforms slide while you aim, and spikes wait where you would like to land.</p></div>
+<section class="world w0" id="lumina">
+  <div class="text"><h3>Lumina</h3><p class="what">Moving platforms</p><p class="tale">Crystal peaks under a violet sky. Platforms slide while you aim, and spikes wait where you would like to land.</p><div class="toys"><figure><canvas data-toy="slide" data-p="0" width="600" height="380" aria-hidden="true"></canvas><figcaption><b>Sliding platforms</b> Jump to where the platform will be.</figcaption></figure><figure><canvas data-toy="spike" data-p="0" width="600" height="380" aria-hidden="true"></canvas><figcaption><b>Spikes</b> One touch and the run is over.</figcaption></figure></div></div>
   <div class="phone"><video data-src="assets/video/lumina.mp4" poster="assets/video/lumina.webp" width="500" height="870" muted loop playsinline preload="none" aria-label="Gameplay on Lumina, level 9"></video></div>
 </section>
-<section class="world w1 flip">
-  <div class="text"><h3>Verdis</h3><p class="what">Trampolines and slime</p><p>Trampolines throw you high, but you can’t stand on them. Slime slides you toward the edge, and the spikes here start to move.</p></div>
+<section class="world w1 flip" id="verdis">
+  <div class="text"><h3>Verdis</h3><p class="what">Trampolines and slime</p><p class="tale">A green world that never lets you stand still. You fly higher than you planned and slide further than you wanted.</p><div class="toys"><figure><canvas data-toy="tramp" data-p="1" width="600" height="380" aria-hidden="true"></canvas><figcaption><b>Trampolines</b> They throw you high, but you can’t stand on them.</figcaption></figure><figure><canvas data-toy="slime" data-p="1" width="600" height="380" aria-hidden="true"></canvas><figcaption><b>Slime</b> It carries you toward the edge.</figcaption></figure></div></div>
   <div class="phone"><video data-src="assets/video/verdis.mp4" poster="assets/video/verdis.webp" width="500" height="870" muted loop playsinline preload="none" aria-label="Gameplay on Verdis, level 8"></video></div>
 </section>
-<section class="world w2">
-  <div class="text"><h3>Asteria</h3><p class="what">Lasers and asteroids</p><p>Ledges crumble under the ball, laser gates blink on and off, and a red sign at the top warns you just before an asteroid falls.</p></div>
+<section class="world w2" id="asteria">
+  <div class="text"><h3>Asteria</h3><p class="what">Lasers and asteroids</p><p class="tale">Ledges crumble under the ball here, so waiting for the right moment has a price.</p><div class="toys"><figure><canvas data-toy="laser" data-p="2" width="600" height="380" aria-hidden="true"></canvas><figcaption><b>Laser gates</b> They blink. Go when the beam is off.</figcaption></figure><figure><canvas data-toy="rock" data-p="2" width="600" height="380" aria-hidden="true"></canvas><figcaption><b>Asteroids</b> A red sign shows where the next one falls.</figcaption></figure></div></div>
   <div class="phone"><video data-src="assets/video/asteria.mp4" poster="assets/video/asteria.webp" width="500" height="870" muted loop playsinline preload="none" aria-label="Gameplay on Asteria, level 7"></video></div>
 </section>
-<section class="world w3 flip">
-  <div class="text"><h3>Nebulon</h3><p class="what">Low gravity and portals</p><p>Every jump hangs longer here. Portals carry you across the level, and black holes bend your path toward them.</p></div>
+<section class="world w3 flip" id="nebulon">
+  <div class="text"><h3>Nebulon</h3><p class="what">Low gravity and portals</p><p class="tale">Every jump hangs longer at the edge of the galaxy, and a straight path is rarely straight.</p><div class="toys"><figure><canvas data-toy="portal" data-p="3" width="600" height="380" aria-hidden="true"></canvas><figcaption><b>Portals</b> In through one, out of the other.</figcaption></figure><figure><canvas data-toy="hole" data-p="3" width="600" height="380" aria-hidden="true"></canvas><figcaption><b>Black holes</b> They bend your path toward them.</figcaption></figure></div></div>
   <div class="phone"><video data-src="assets/video/nebulon.mp4" poster="assets/video/nebulon.webp" width="500" height="870" muted loop playsinline preload="none" aria-label="Gameplay on Nebulon, level 12"></video></div>
 </section>
 
 <section class="controls" id="controls">
   <h2>One finger is enough</h2>
   <div class="moves">
-    <figure><svg viewBox="0 0 300 200" role="img" aria-label="A short swipe makes a small hop"><path class="arc" d="M60 160Q110 70 160 160"/><rect class="pl" x="22" y="172" width="76" height="9" rx="4"/><rect class="pl" x="126" y="172" width="76" height="9" rx="4"/><path class="swipe" d="M228 168l20-20"/><circle class="finger" cx="228" cy="168" r="9"/><image class="b b1" href="assets/ball/nebula.webp" width="30" height="30" x="-15" y="-15"/></svg><figcaption><b>Short swipe</b> A small hop to the next platform.</figcaption></figure>
-    <figure><svg viewBox="0 0 300 200" role="img" aria-label="A long swipe makes a big jump"><path class="arc" d="M60 160Q135 -80 190 92"/><rect class="pl" x="22" y="172" width="76" height="9" rx="4"/><rect class="pl" x="152" y="104" width="76" height="9" rx="4"/><path class="swipe" d="M222 190l48-62"/><circle class="finger" cx="222" cy="190" r="9"/><image class="b b2" href="assets/ball/nebula.webp" width="30" height="30" x="-15" y="-15"/></svg><figcaption><b>Long swipe</b> A big jump, right over a laser gate.</figcaption></figure>
-    <figure><svg viewBox="0 0 300 200" role="img" aria-label="A second swipe in the air makes a double jump"><path class="arc" d="M50 160Q90 50 130 88Q185 -50 236 48"/><rect class="pl" x="14" y="172" width="76" height="9" rx="4"/><rect class="pl" x="198" y="60" width="76" height="9" rx="4"/><circle class="ring" cx="130" cy="88" r="20"/><path class="swipe" d="M160 176l28-40"/><circle class="finger" cx="160" cy="176" r="9"/><image class="b b3" href="assets/ball/nebula.webp" width="30" height="30" x="-15" y="-15"/></svg><figcaption><b>Swipe again in mid-air</b> A double jump when the gap is too wide.</figcaption></figure>
+    <figure><svg viewBox="0 0 300 200" role="img" aria-label="A short swipe makes a small hop"><path class="arc" d="M60 160Q110 70 160 160"/><image href="assets/fx/plat-lumina.webp" x="14" y="169" width="92" height="14.72"/><image href="assets/fx/plat-lumina.webp" x="118" y="169" width="92" height="14.72"/><path class="swipe" d="M228 168l20-20"/><circle class="finger" cx="228" cy="168" r="9"/><image class="b b1" href="assets/ball/nebula.webp" width="30" height="30" x="-15" y="-15"/></svg><figcaption><b>Short swipe</b> A small hop to the next platform.</figcaption></figure>
+    <figure><svg viewBox="0 0 300 200" role="img" aria-label="A long swipe makes a big jump"><path class="arc" d="M60 160Q135 -80 190 92"/><image href="assets/fx/plat-lumina.webp" x="14" y="169" width="92" height="14.72"/><image href="assets/fx/plat-lumina.webp" x="144" y="101" width="92" height="14.72"/><path class="swipe" d="M222 190l48-62"/><circle class="finger" cx="222" cy="190" r="9"/><image class="b b2" href="assets/ball/nebula.webp" width="30" height="30" x="-15" y="-15"/></svg><figcaption><b>Long swipe</b> A big jump, right over a laser gate.</figcaption></figure>
+    <figure><svg viewBox="0 0 300 200" role="img" aria-label="A second swipe in the air makes a double jump"><path class="arc" d="M50 160Q90 50 130 88Q185 -50 236 48"/><image href="assets/fx/plat-lumina.webp" x="6" y="169" width="92" height="14.72"/><image href="assets/fx/plat-lumina.webp" x="190" y="57" width="92" height="14.72"/><circle class="ring" cx="130" cy="88" r="20"/><path class="swipe" d="M160 176l28-40"/><circle class="finger" cx="160" cy="176" r="9"/><image class="b b3" href="assets/ball/nebula.webp" width="30" height="30" x="-15" y="-15"/></svg><figcaption><b>Swipe again in mid-air</b> A double jump when the gap is too wide.</figcaption></figure>
   </div>
   <p class="note">The angle of the swipe is the direction, its length is the power. Prefer buttons? Switch to four jump buttons in the settings at any time.</p>
 </section>
 
 <section class="balls" id="balls">
-  <div class="stage"><div class="halo"></div><img id="big" src="assets/ball/nebula.webp" width="420" height="420" alt=""></div>
+  <div class="stage"><div class="halo"></div><canvas id="orbB" aria-hidden="true"></canvas><img id="big" src="assets/ball/nebula.webp" width="420" height="420" alt=""><canvas id="orbF" aria-hidden="true"></canvas></div>
   <div class="pick">
     <h2>Choose your ball</h2>
     <p>Twelve balls, six trails and seven colour themes. You unlock them with the stars you collect. Pick one here and it jumps in the game at the top of the page.</p>
@@ -105,6 +110,19 @@
   <video controls preload="none" playsinline poster="assets/video/trailer.webp" width="1280" height="720" src="assets/video/trailer.mp4" aria-label="Space Ball trailer, 30 seconds"></video>
 </section>
 
+<section class="support" id="support">
+  <div class="give">
+    <h2>Help the next level come sooner</h2>
+    <p>Lewydo is a two-person indie studio from Ukraine. Every track and every level in Orbit Dash and CubePix is made by hand. Your support buys time for new levels, new music and updates.</p>
+    <div class="ways"><a class="btn green" href="https://send.monobank.ua/jar/73KdUqjNhC" target="_blank" rel="noopener"><svg viewBox="0 0 24 22" aria-hidden="true"><path fill="currentColor" d="M12 21S1 14.2 1 7.1A5.9 5.9 0 0 1 12 4a5.9 5.9 0 0 1 11 3.1C23 14.2 12 21 12 21z"/></svg>Donate once</a><a class="btn quiet" href="https://www.patreon.com/cw/lewydo/membership" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="15" cy="9.5" r="6.5" fill="#ff424d"/><rect x="3" y="3" width="3.6" height="18" fill="#ff424d"/></svg>Monthly on Patreon</a></div>
+    <p class="small">Any card, any country. The page is run by monobank.</p>
+  </div>
+  <div class="crypto">
+    <figure><img src="assets/usdt-trc20-qr.webp" width="480" height="480" loading="lazy" alt="QR code for the USDT TRC-20 address"><figcaption>TRON</figcaption></figure>
+    <div><p class="or">Or donate in crypto</p><p class="chip">USDT · TRC-20</p><p class="addr"><code id="addr" translate="no">TSD5GNPX2tdAZcQYrm3yEmvQCweE6cC9jY</code> <button type="button" id="copy" aria-label="Copy the USDT TRC-20 address">Copy</button></p><p class="small">Send only USDT on the TRON network (TRC-20). Other coins or networks will be lost.</p></div>
+  </div>
+</section>
+
 <section class="help" id="help">
   <h2>Questions and help</h2>
   <div class="qa">
@@ -115,6 +133,7 @@
     <details><summary>How do I delete my data?</summary><p>The steps for Android and iPhone are in the <a href="privacy.html#delete">privacy policy</a>.</p></details>
   </div>
   <p class="mail">Something else? Write to <a href="mailto:support@lewydo.com?subject=Space%20Ball">support@lewydo.com</a>. Tell us your phone model and what happened.</p>
+  <p class="social"><a href="https://discord.gg/3GCAE2pbTA" target="_blank" rel="noopener">Discord</a> <a href="https://t.me/vlad_libgdx" target="_blank" rel="noopener">Telegram</a> <a href="https://www.tiktok.com/@lewydo_game" target="_blank" rel="noopener">TikTok</a> <a href="https://x.com/lewydo_game" target="_blank" rel="noopener">X</a></p>
 </section>
 
 <section class="end">
@@ -125,9 +144,8 @@
 </main>
 
 <footer>
-  <p>Space Ball is made by <a href="https://lewydo.com/">Lewydo</a>. More games: <a href="https://orbitdash.lewydo.com/">Orbit Dash</a>, <a href="https://cubepix.lewydo.com/">CubePix</a>.</p>
-  <p><a href="privacy.html">Privacy policy</a> <a href="mailto:support@lewydo.com">Support</a></p>
-  <p class="c">© 2026 Lewydo</p>
+  <div class="more"><p>More games by <a href="https://lewydo.com/?utm_source=spaceball&amp;utm_medium=game_site">Lewydo</a></p><a class="other" href="https://orbitdash.lewydo.com/?utm_source=spaceball&amp;utm_medium=game_site"><img src="assets/more-orbitdash.webp" width="192" height="192" alt="" loading="lazy">Orbit Dash</a><a class="other" href="https://cubepix.lewydo.com/?utm_source=spaceball&amp;utm_medium=game_site"><img src="assets/more-cubepix.webp" width="192" height="192" alt="" loading="lazy">CubePix</a></div>
+  <p class="legal"><a href="privacy.html">Privacy policy</a> <a href="mailto:support@lewydo.com">support@lewydo.com</a> <span>© 2026 Lewydo</span></p>
 </footer>
 <script src="assets/site.js"></script>
 </body>

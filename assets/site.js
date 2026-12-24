@@ -88,5 +88,66 @@ const BALLS = [['classic', 'Classic', 0], ['nebula', 'Nebula', 30], ['verdant', 
 const grid = $('#grid'); grid.innerHTML = BALLS.map(([id, n]) => `<button type="button" data-b="${id}" aria-pressed="${id === 'nebula'}" aria-label="${n}"><img src="assets/ball/${id}.webp" width="420" height="420" alt="" loading="lazy"></button>`).join('');
 grid.addEventListener('click', (e) => { const k = e.target.closest('button'); if (!k) return; const [id, n, p] = BALLS.find((x) => x[0] === k.dataset.b);
   all('#grid button').forEach((x) => x.setAttribute('aria-pressed', x === k)); $('#big').src = $('#endball').src = `assets/ball/${id}.webp`; $('#bname').textContent = n; $('#bprice').textContent = p ? `${p} stars` : 'yours from the start';
-  $('.balls').style.setProperty('--glow', GLOW[id]); skin = pic(`ball/${id}.webp`); trail = id === 'nebula' ? '#FF5CC8' : GLOW[id]; });
+  $('.balls').style.setProperty('--glow', GLOW[id]); skin = pic(`ball/${id}.webp`); $('#climber').src = `assets/ball/${id}.webp`; trail = id === 'nebula' ? '#FF5CC8' : GLOW[id]; });
+
+// ── a ribbon of light around the chosen ball: the far half is drawn behind it, the near half in front ──
+const stage = $('.stage'), orbs = ['#orbB', '#orbF'].map((q) => $(q)), oc = orbs.map((x) => x.getContext('2d')); let oAt = 0;
+function orbit(t) {
+  const d = Math.min(2, devicePixelRatio || 1), w = stage.clientWidth, h = stage.clientHeight;
+  orbs.forEach((x, i) => { if (x.width !== Math.round(w * d) || x.height !== Math.round(h * d)) { x.width = Math.round(w * d); x.height = Math.round(h * d); } oc[i].setTransform(d, 0, 0, d, 0, 0); oc[i].clearRect(0, 0, w, h); oc[i].lineCap = 'round'; oc[i].globalCompositeOperation = 'lighter'; });
+  const rx = Math.min(w * .47, 270), ry = rx * .3, tilt = -.34, at = (a) => { const x = Math.cos(a) * rx, y = Math.sin(a) * ry; return [w / 2 + x * Math.cos(tilt) - y * Math.sin(tilt), h / 2 + x * Math.sin(tilt) + y * Math.cos(tilt)]; };
+  for (const k of [0, Math.PI]) for (let i = 70; i > 0; i--) { const a = t * 1.7 + k - i * .035, p = at(a), q = at(a + .037), f = 1 - i / 70, ctx = oc[Math.sin(a) > 0 ? 1 : 0];
+    for (const [lw, al, col] of [[20, .13, trail], [9, .5, trail], [3, .95, '#fff']]) { ctx.globalAlpha = al * f * f; ctx.strokeStyle = col; ctx.lineWidth = lw * (.25 + f * .75); ctx.beginPath(); ctx.moveTo(...p); ctx.lineTo(...q); ctx.stroke(); } } }
+
+// ── small scenes of every planet's dangers: the ball's place is a pure function of time, so a scene needs no state ──
+const SPIKE = ['lumina', 'verdis', 'asteria', 'nebulon'].map((n) => pic(`fx/spike-${n}.webp`)), SLIME = pic('fx/slime.webp');
+const HERO = ['nebula', 'verdant', 'magma', 'crystal'].map((n) => pic(`ball/${n}.webp`)), INK = ['#FF5CC8', '#7CFF6B', '#FF5C4E', '#6FE3FF'];
+const BR = 13, mix = (a, b, k) => a + (b - a) * k, unit = (t, a, b) => Math.max(0, Math.min(1, (t - a) / (b - a)));
+const hop = (a, z, h, k) => [mix(a[0], z[0], k), mix(a[1], z[1], k) - 4 * h * k * (1 - k)];
+const set = (c, im, x, y, w) => { if (im.complete && im.naturalWidth) { const h = w * im.naturalHeight / im.naturalWidth; c.drawImage(im, x - w / 2, y, w, h); } };
+const glow = (c, col, blur, fn) => { c.save(); c.shadowColor = col; c.shadowBlur = blur; fn(); c.restore(); };
+const rideX = (t) => 208 + 44 * Math.sin(t * Math.PI / 2);
+const TOYS = {
+  slide: { T: 4, at: (t) => t < .5 ? [62, 127] : t < 1.4 ? hop([62, 127], [rideX(1.4), 127], 62, unit(t, .5, 1.4)) : t < 2.9 ? [rideX(t), 127] : t < 3.8 ? hop([rideX(2.9), 127], [62, 127], 62, unit(t, 2.9, 3.8)) : [62, 127],
+    back: (c, t, p) => { set(c, PLAT[p], 62, 138, 92); set(c, PLAT[p], rideX(t), 138, 92); } },
+  spike: { T: 3.4, at: (t) => t < .4 ? [48, 127] : t < 1.4 ? hop([48, 127], [252, 127], 78, unit(t, .4, 1.4)) : t < 2.1 ? [252, 127] : t < 3.1 ? hop([252, 127], [48, 127], 78, unit(t, 2.1, 3.1)) : [48, 127],
+    back: (c, t, p) => { for (const x of [128, 150, 172]) set(c, SPIKE[p], x, 108, 25); for (const x of [48, 150, 252]) set(c, PLAT[p], x, 138, 88); } },
+  tramp: { T: 1.7, at: (t) => { const k = t / 1.7; return [150, 137 - 4 * 102 * k * (1 - k)]; },
+    back: (c, t) => { const s = Math.max(0, 1 - Math.min(t, 1.7 - t) / .14) * 9; glow(c, '#7CFF6B', 14, () => { c.strokeStyle = '#B8FF9E'; c.lineWidth = 6; c.lineCap = 'round'; c.beginPath(); c.moveTo(104, 153); c.quadraticCurveTo(150, 153 + s * 2, 196, 153); c.stroke(); }); c.strokeStyle = '#3f8f52'; c.lineWidth = 4; c.beginPath(); for (const x of [116, 150, 184]) { c.moveTo(x - 7, 158 + s); c.lineTo(x + 7, 164 + s * .6); c.lineTo(x - 7, 170 + s * .3); c.lineTo(x + 7, 176); } c.stroke(); for (const x of [84, 216]) set(c, STAR, x, 26 + Math.sin(t * 3.7 + x) * 3, 26); } },
+  slime: { T: 3.6, at: (t) => t < 2.3 ? [mix(78, 226, Math.pow(t / 2.3, 1.7)), 117] : t < 3.3 ? hop([226, 117], [78, 117], 66, unit(t, 2.3, 3.3)) : [78 + (t - 3.3) * 4, 117],
+    back: (c) => set(c, SLIME, 150, 124, 214) },
+  laser: { T: 6, on: (t) => { const u = t % 3; return u < 1.5 ? 1 : u < 1.75 ? (Math.floor(u * 24) % 2 ? .7 : .1) : u > 2.8 ? .35 : 0; }, at: (t) => { const u = t % 3, a = t < 3 ? [58, 127] : [242, 127], z = t < 3 ? [242, 127] : [58, 127]; return u < 1.8 ? a : hop(a, z, 52, unit(u, 1.8, 2.7)); },
+    back: (c, t, p) => { for (const x of [58, 242]) set(c, PLAT[p], x, 138, 92); const k = TOYS.laser.on(t); if (k) glow(c, '#FF2E6A', 18, () => { c.globalAlpha = k; c.strokeStyle = '#FF4F86'; c.lineWidth = 7; c.beginPath(); c.moveTo(150, 24); c.lineTo(150, 168); c.stroke(); c.strokeStyle = '#fff'; c.lineWidth = 2.4; c.stroke(); }); for (const y of [16, 174]) { c.fillStyle = '#3a2350'; c.beginPath(); c.roundRect(137, y - 9, 26, 18, 7); c.fill(); c.fillStyle = k > .5 ? '#FF6F9C' : '#7b5b8c'; c.beginPath(); c.arc(150, y, 4.5, 0, 6.283); c.fill(); } } },
+  rock: { T: 4, at: (t) => t < .9 ? [214, 127] : t < 1.6 ? hop([214, 127], [78, 127], 40, unit(t, .9, 1.6)) : t < 3 ? [78, 127] : t < 3.8 ? hop([78, 127], [214, 127], 46, unit(t, 3, 3.8)) : [214, 127],
+    back: (c, t, p) => { for (const x of [78, 214]) set(c, PLAT[p], x, 138, 96);
+      if (t > .15 && t < 1.5 && Math.floor(t * 7) % 2) glow(c, '#FF3B4E', 14, () => { c.fillStyle = '#FF4B5C'; c.beginPath(); c.moveTo(214, 9); c.lineTo(230, 35); c.lineTo(198, 35); c.closePath(); c.fill(); c.shadowBlur = 0; c.fillStyle = '#fff'; c.fillRect(212.4, 17, 3.2, 9); c.fillRect(212.4, 28.5, 3.2, 3.2); });
+      if (t > 1.5 && t < 2.6) { const y = mix(-30, 240, unit(t, 1.5, 2.6) ** 1.5), g = c.createLinearGradient(0, y - 74, 0, y); g.addColorStop(0, '#FF7A3D00'); g.addColorStop(1, '#FFB25Acc'); c.fillStyle = g; c.beginPath(); c.moveTo(214, y - 78); c.lineTo(230, y); c.lineTo(198, y); c.fill(); c.save(); c.translate(214, y); c.rotate(t * 3); c.fillStyle = '#6b4a63'; c.strokeStyle = '#FFB38A'; c.lineWidth = 2; c.beginPath(); [[17, 2], [11, 14], [-4, 18], [-16, 9], [-17, -7], [-5, -17], [10, -14]].forEach((q, i) => c[i ? 'lineTo' : 'moveTo'](...q)); c.closePath(); c.fill(); c.stroke(); c.fillStyle = '#4b3049'; for (const [x, y2, r] of [[-5, -5, 4], [6, 5, 3], [-6, 8, 2.4]]) { c.beginPath(); c.arc(x, y2, r, 0, 6.283); c.fill(); } c.restore(); } } },
+  portal: { T: 3.6, at: (t) => t < .5 ? [54, 141] : t < 1.2 ? [...hop([54, 141], [104, 62], 26, unit(t, .5, 1.2)), 1 - unit(t, 1.08, 1.2)] : t < 1.35 ? [208, 50, 0] : t < 2.3 ? [...hop([208, 50], [250, 141], 10, unit(t, 1.35, 2.3)), unit(t, 1.35, 1.5)] : [250, 141, 1 - unit(t, 3.3, 3.6)],
+    back: (c, t, p) => { set(c, PLAT[p], 54, 152, 84); set(c, PLAT[p], 250, 152, 84); for (const [x, y, w, f] of [[104, 62, 1, ''], [208, 50, -1, 'hue-rotate(150deg)']]) { c.save(); c.filter = f || 'none'; c.translate(x, y); c.rotate(t * w * Math.PI * 2 / 3.6 * 2); if (SWIRL.complete && SWIRL.naturalWidth) c.drawImage(SWIRL, -30, -30, 60, 60); c.restore(); } } },
+  hole: { T: 4.4, at: (t) => { const f = t < 2.2, k = unit(t % 2.2, .3, 1.9), a = f ? [44, 141] : [256, 141], z = f ? [256, 141] : [44, 141], q = hop(a, z, 96, k), dx = 150 - q[0], dy = 92 - q[1], m = Math.min(.42, 700 / (dx * dx + dy * dy + 300)); return k > 0 && k < 1 ? [q[0] + dx * m * .5, q[1] + dy * m] : q; },
+    back: (c, t, p) => { for (const x of [44, 256]) set(c, PLAT[p], x, 152, 80); c.save(); c.translate(150, 92); c.save(); c.rotate(-.35); c.scale(1, .42); for (let i = 26; i > 0; i--) { const r = 15 + i * 1.15, a = t * Math.PI * 2 / 4.4 * 3 - i * .16; c.globalAlpha = .62 * (1 - i / 30); c.strokeStyle = `hsl(${38 - i * 4.2} 100% ${74 - i}%)`; c.lineWidth = 2.6; for (const q of [0, Math.PI]) { c.beginPath(); c.arc(0, 0, r, a + q, a + q + 2.3); c.stroke(); } } c.restore(); c.globalAlpha = 1; glow(c, '#FF9A5A', 16, () => { c.fillStyle = '#05040f'; c.beginPath(); c.arc(0, 0, 15, 0, 6.283); c.fill(); }); c.strokeStyle = '#FFD9A8'; c.lineWidth = 1.6; c.beginPath(); c.arc(0, 0, 15.5, 0, 6.283); c.stroke(); c.restore(); } } };
+function toy(el, now) {
+  const o = TOYS[el.dataset.toy], p = +el.dataset.p, x = el.getContext('2d'), t = now % o.T; x.setTransform(2, 0, 0, 2, 0, 0); x.clearRect(0, 0, 300, 190);
+  x.fillStyle = '#0B0F2E59'; x.fillRect(0, 0, 300, 190); o.back(x, t, p);
+  x.save(); x.lineCap = 'round'; x.globalCompositeOperation = 'lighter';
+  for (let i = 13; i > 0; i--) { const u = t - i * .026, v = u + .026; if (u < 0) continue; const a = o.at(u), z = o.at(v); if (Math.hypot(a[0] - z[0], a[1] - z[1]) > 30 || a[2] === 0 || z[2] === 0) continue; const f = 1 - i / 14; for (const [w, al, col] of [[17, .16, INK[p]], [8, .5, INK[p]], [3, .8, '#fff']]) { x.globalAlpha = al * f; x.strokeStyle = col; x.lineWidth = w * (.3 + f * .7); x.beginPath(); x.moveTo(a[0], a[1]); x.lineTo(z[0], z[1]); x.stroke(); } }
+  x.restore(); const b = o.at(t), k = b[2] ?? 1, im = HERO[p]; if (k > .02 && im.complete && im.naturalWidth) { x.save(); x.translate(b[0], b[1]); x.rotate((b[0] - 150) / 26); x.drawImage(im, -BR * 1.08 * k, -BR * 1.08 * k, BR * 2.16 * k, BR * 2.16 * k); x.restore(); } }
+
+// ── one clock for everything below the first screen; it runs only for what is visible ──
+const live = new Set(); let lraf = 0;
+const paint = (now) => { for (const el of live) if (el === stage) orbit(now); else toy(el, now); };
+const beat = (ms) => { lraf = 0; if (document.hidden || !live.size) return; paint(ms / 1000); if (!still.matches) lraf = requestAnimationFrame(beat); };
+const go = () => { if (!lraf) lraf = requestAnimationFrame(beat); };
+const eye = new IntersectionObserver((es) => { for (const e of es) live[e.isIntersecting ? 'add' : 'delete'](e.target); go(); }, { rootMargin: '80px' });
+[stage, ...all('canvas[data-toy]')].forEach((x) => eye.observe(x));
+document.addEventListener('visibilitychange', go); addEventListener('load', go); if (still.matches) grid.addEventListener('click', () => setTimeout(go));
+
+// ── the ball climbs along the page, the stars drift behind it ──
+const climber = $('#climber'), rail = $('.rail'), worlds = all('.world'), marks = all('.rail i');
+let tall = 1, sraf = 0; const travel = () => { sraf = 0; climber.style.transform = `translateY(${Math.min(1, scrollY / tall) * rail.clientHeight - 18}px) rotate(${scrollY * .25}deg)`; if (!still.matches) document.body.style.setProperty('--drift', `${-scrollY * .12}px`); };
+const measure = () => { tall = Math.max(1, document.documentElement.scrollHeight - innerHeight); worlds.forEach((w, i) => { marks[i].style.top = `${Math.min(1, (w.offsetTop + w.offsetHeight / 2 - innerHeight / 2) / tall) * 100}%`; }); travel(); };
+addEventListener('scroll', () => { sraf ||= requestAnimationFrame(travel); }, { passive: true }); new ResizeObserver(measure).observe(document.body); measure();
+
+// ── copy the address ──
+$('#copy').addEventListener('click', async () => { const a = $('#addr'), b = $('#copy'); try { await navigator.clipboard.writeText(a.textContent); b.textContent = 'Copied'; setTimeout(() => { b.textContent = 'Copy'; }, 2000); } catch { getSelection().selectAllChildren(a); } });
 }
